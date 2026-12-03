@@ -2982,6 +2982,7 @@ def halaman_panduan() -> None:
     judul_halaman("Mulai", "Panduan", "Cara memakai sistem, tips pengamatan, istilah penting, dan pertanyaan umum.")
     t1, t2, t3, t4, t5 = st.tabs(["Cara pakai", "Tips pengamatan", "Istilah", "FAQ", "Tentang sistem"])
     with t1:
+        kartu_langkah = []
         for no, (judul, isi) in enumerate(
             [
                 ("Amati tanaman", "Periksa daun dan tanaman padi. Catat bentuk bercak, warna daun, kondisi cuaca, dan ada tidaknya wereng."),
@@ -2993,7 +2994,8 @@ def halaman_panduan() -> None:
             ],
             1,
         ):
-            st.markdown(f'<div class="langkah" style="margin-bottom:.6rem"><div class="no">{no}</div><b>{judul}</b><span>{isi}</span></div>', unsafe_allow_html=True)
+            kartu_langkah.append(f'<div class="langkah"><div class="no">{no}</div><b>{judul}</b><span>{isi}</span></div>')
+        st.markdown('<div class="grid g3">' + "".join(kartu_langkah) + "</div>", unsafe_allow_html=True)
     with t2:
         st.markdown(
             """
