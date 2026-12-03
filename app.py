@@ -259,6 +259,88 @@ div.stButton > button[kind="secondary"] {background: transparent;}
 </style>
 """
 
+# ----------------------------------------------------------------------
+# Tema baru: hero foto sawah, tombol pill gelap, kartu kaca (glass)
+# ----------------------------------------------------------------------
+CSS_BARU = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root {
+    --navy: #15152B; --navy2: #26264A;
+    --bg: #FAFBF7; --card: #FFFFFF; --soft: #F1F4EC; --line: #E3E8DC; --teks: #1A1F16; --muted: #6B7264;
+    --hijau: #2F7A3E; --hijau2: #1F5C2E; --lembut: #E6F1DD;
+}
+html, body, .stApp {font-family: 'Plus Jakarta Sans', sans-serif;}
+.stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5,
+.stApp input, .stApp textarea, .stApp button p, .stApp td, .stApp th {font-family: 'Plus Jakarta Sans', sans-serif;}
+.stApp {background: var(--bg); overflow-x: hidden;}
+
+/* Header / navigasi atas: kaca putih */
+header[data-testid="stHeader"] {background: rgba(255,255,255,.82); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,.05);}
+
+/* Tombol: pill, primer biru tua seperti contoh */
+div.stButton > button, div.stDownloadButton > button {border-radius: 999px; font-weight: 700; padding: .55rem 1.4rem;
+    transition: all .2s ease;}
+div.stButton > button[kind="primary"], [data-testid="stBaseButton-primary"] {background: var(--navy); border: 1px solid var(--navy); color: #fff;}
+div.stButton > button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover {background: var(--navy2); border-color: var(--navy2);
+    transform: translateY(-1px); box-shadow: 0 10px 24px rgba(21,21,43,.25);}
+div.stButton > button[kind="secondary"]:hover {border-color: var(--navy); color: var(--navy);}
+
+/* ---------- HERO beranda ---------- */
+.st-key-hero {position: relative; border-radius: 28px; overflow: hidden; padding: 6rem 2.5rem 2.6rem; min-height: 620px;
+    justify-content: center; background-size: cover; background-position: center;
+    box-shadow: 0 24px 60px rgba(15,30,20,.18);}
+.hero2 {text-align: center; max-width: 900px; margin: 0 auto;}
+.hero2 .tag2 {display: inline-block; padding: .4rem 1.1rem; border-radius: 999px; font-size: .82rem; font-weight: 600; color: #fff;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px); margin-bottom: 1.2rem;}
+.hero2 h1 {color: #fff !important; font-size: 3.5rem; line-height: 1.15; font-weight: 800; margin: 0 0 1rem; padding: 0;
+    letter-spacing: -0.02em; text-shadow: 0 2px 18px rgba(0,0,0,.25);}
+.hero2 p {color: rgba(255,255,255,.88); font-size: 1.12rem; line-height: 1.65; margin: 0 auto 1.6rem; max-width: 640px;}
+.st-key-hero div.stButton > button {height: 3.4rem; font-size: 1rem;}
+.st-key-hero div.stButton > button[kind="primary"], .st-key-hero [data-testid="stBaseButton-primary"] {background: var(--navy); border-color: var(--navy);}
+.st-key-hero div.stButton > button[kind="secondary"] {background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.55);
+    backdrop-filter: blur(8px);}
+.st-key-hero div.stButton > button[kind="secondary"]:hover {background: rgba(255,255,255,.26); color: #fff; border-color: #fff;}
+.kaca-grid {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; margin-top: 3.2rem;}
+.kaca {display: flex; align-items: center; gap: 1rem; padding: 1.5rem 1.4rem; border-radius: 20px; min-height: 120px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.38);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);}
+.kaca b {font-size: 2.7rem; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -0.03em;}
+.kaca span {font-size: .9rem; color: rgba(255,255,255,.9); line-height: 1.45;}
+@media (max-width: 900px) {
+    .st-key-hero {padding: 5rem 1.2rem 1.6rem; min-height: 0;}
+    .hero2 h1 {font-size: 2.2rem;}
+    .kaca-grid {grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem;}
+    .kaca {flex-direction: column; align-items: flex-start; gap: .4rem;}
+    .kaca b {font-size: 2.1rem;}
+}
+
+/* ---------- Header halaman lain: banner foto kecil ---------- */
+.ph {position: relative; border: none; border-radius: 24px; padding: 2.4rem 2.2rem; margin: .4rem 0 1.8rem;
+    background-size: cover; background-position: center; box-shadow: 0 14px 40px rgba(15,30,20,.14);}
+.ph .k {color: #D6EDB8; font-weight: 700;}
+.ph h1 {color: #fff !important; font-size: 2.3rem; padding: 0;}
+.ph p {color: rgba(255,255,255,.88);}
+
+/* ---------- Bagian & kartu ---------- */
+.sek {margin: 3.2rem 0 1.1rem;}
+.sek h2 {font-size: 1.85rem; letter-spacing: -0.02em;}
+.fotokartu, .kartu, .langkah, .pintas, .risiko, .ringkas, .stat, .callout, .panel, .detail, .daftar, .dua {
+    border-radius: 20px; border-color: var(--line); box-shadow: 0 8px 26px rgba(20,35,20,.06);}
+.fotokartu {transition: transform .2s ease, box-shadow .2s ease;}
+.fotokartu:hover {transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,35,20,.12);}
+.langkah .no {background: var(--navy); color: #fff;}
+.chip.p {background: var(--navy); border-color: var(--navy);}
+
+/* ---------- Footer gelap ---------- */
+.foot {background: var(--navy); color: rgba(255,255,255,.75); border: none; border-radius: 24px; padding: 1.6rem 1rem; margin-top: 3.5rem;}
+</style>
+"""
+
+# Letakkan foto sawah (lanskap) di assets/ dengan salah satu nama ini untuk latar hero.
+HERO_KANDIDAT = ["hero.jpg", "hero.jpeg", "hero.png", "hero.webp"]
+
 PAGES = {}
 PAGES_JUDUL = {}
 
@@ -389,10 +471,26 @@ def tombol_kembali() -> None:
         st.switch_page(PAGES[tujuan])
 
 
+@st.cache_data(show_spinner=False)
+def latar_hero() -> str:
+    """Nilai CSS background-image: foto assets/hero.* dengan lapisan gelap, atau gradasi 'langit + sawah'."""
+    lapisan = "linear-gradient(180deg, rgba(8,18,14,.42) 0%, rgba(8,18,14,.30) 45%, rgba(8,18,14,.62) 100%)"
+    for nama in HERO_KANDIDAT:
+        path = BASE_DIR / "assets" / nama
+        if path.is_file():
+            uri = gambar_data_uri(str(path), 1800, 1000)
+            if uri:
+                return f"{lapisan}, url('{uri}')"
+    return (
+        f"{lapisan}, radial-gradient(ellipse at 70% 20%, rgba(255,255,255,.18), transparent 55%), "
+        "linear-gradient(180deg, #32424F 0%, #4A6461 28%, #2E6B36 52%, #4C9A2D 78%, #3B7E24 100%)"
+    )
+
+
 def judul_halaman(bagian: str, judul: str, sub: str) -> None:
     tombol_kembali()
     st.markdown(
-        f'<div class="ph"><div class="k">{bagian}</div><h1>{judul}</h1><p>{sub}</p></div>',
+        f'<div class="ph" style="background-image:{latar_hero()}"><div class="k">{bagian}</div><h1>{judul}</h1><p>{sub}</p></div>',
         unsafe_allow_html=True,
     )
 
@@ -615,32 +713,49 @@ def _aturan_ke_penyakit(aturan: dict):
 # ----------------------------------------------------------------------
 # Halaman: Pengantar
 # ----------------------------------------------------------------------
+def gaya_beranda() -> None:
+    """CSS khusus Beranda: latar hero, hero selebar layar, header kaca gelap di atas foto."""
+    css = f".st-key-hero {{background-image: {latar_hero()};}}"
+    if st.session_state.get("_nav_atas"):
+        css += """
+        .st-key-hero {width: 100vw !important; max-width: 100vw !important; margin-left: calc(50% - 50vw);
+            margin-top: -4.5rem; border-radius: 0 0 36px 36px; min-height: 100vh;
+            padding: 8.5rem max(2.5rem, calc(50vw - 640px)) 3rem !important;}
+        header[data-testid="stHeader"] {background: rgba(12,20,16,.30); border-bottom: 1px solid rgba(255,255,255,.12);}
+        header[data-testid="stHeader"] a, header[data-testid="stHeader"] a *,
+        header[data-testid="stHeader"] button, header[data-testid="stHeader"] button * {color: #fff !important;}
+        @media (max-width: 900px) {.st-key-hero {padding: 6rem 1.2rem 2rem !important; min-height: 0;}}
+        """
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+
+
 def halaman_beranda() -> None:
-    kiri, kanan = st.columns([1.5, 1], gap="large")
-    with kiri:
+    gaya_beranda()
+    with st.container(key="hero"):
         st.markdown(
-            '<div class="tag">Sistem Pakar · Forward Chaining</div>'
-            '<div class="hero-h">Diagnosa penyakit <span>daun padi</span> dari gejala yang Anda amati</div>'
-            '<p class="hero-p">Pilih gejala yang tampak pada tanaman. Sistem menelusuri aturan untuk menyimpulkan '
-            "penyakit, lengkap dengan saran penanganan dan pencegahan.</p>",
+            '<div class="hero2"><div class="tag2">Sistem Pakar · Forward Chaining</div>'
+            "<h1>Diagnosa penyakit daun padi dari gejala yang Anda amati</h1>"
+            "<p>Pilih gejala yang tampak pada tanaman. Sistem menelusuri aturan untuk menyimpulkan "
+            "penyakit, lengkap dengan saran penanganan dan pencegahan.</p></div>",
             unsafe_allow_html=True,
         )
-        b1, b2, _ = st.columns([1.3, 1.3, 0.6])
-        if b1.button("Mulai Diagnosa", type="primary", use_container_width=True):
+        _, b1, b2, _ = st.columns([1.3, 1, 1, 1.3])
+        if b1.button("Mulai Diagnosa  →", type="primary", use_container_width=True, key="hero_mulai"):
             st.switch_page(PAGES["diagnosa"])
-        if b2.button("Baca Panduan", use_container_width=True):
+        if b2.button("Baca Panduan", use_container_width=True, key="hero_panduan"):
             st.switch_page(PAGES["panduan"])
-    with kanan:
-        baris = "".join(
-            f'<div class="r"><span>{label}</span><b>{angka}</b></div>'
-            for label, angka in [
-                ("Jenis penyakit", len(PENYAKIT)),
-                ("Gejala", len(GEJALA)),
-                ("Aturan produksi", len(ATURAN)),
-                ("Fakta antara", len(FAKTA_ANTARA)),
-            ]
+        statistik = [
+            (len(PENYAKIT), "Jenis penyakit daun padi yang dapat didiagnosa."),
+            (len(GEJALA), "Gejala teramati sebagai fakta awal penalaran."),
+            (len(ATURAN), "Aturan produksi JIKA–MAKA di basis pengetahuan."),
+            (len(FAKTA_ANTARA), "Fakta antara untuk inferensi berantai."),
+        ]
+        st.markdown(
+            '<div class="kaca-grid">'
+            + "".join(f'<div class="kaca"><b>{angka}</b><span>{ket}</span></div>' for angka, ket in statistik)
+            + "</div>",
+            unsafe_allow_html=True,
         )
-        st.markdown(f'<div class="ringkasan"><div class="t">RINGKASAN SISTEM</div>{baris}</div>', unsafe_allow_html=True)
 
     seksi("Jenis penyakit daun padi", "Empat penyakit yang dapat didiagnosa sistem")
     kartu = []
@@ -1264,8 +1379,14 @@ def halaman_aktif(navigasi):
 
 
 def main() -> None:
-    st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(CSS + CSS_BARU, unsafe_allow_html=True)
     mesin = muat_mesin()
+    logo = BASE_DIR / "assets" / "favicon.png"
+    if logo.is_file() and hasattr(st, "logo"):
+        try:
+            st.logo(str(logo), size="large")
+        except TypeError:
+            st.logo(str(logo))
 
     PAGES["beranda"] = st.Page(halaman_beranda, title="Beranda", icon=":material/home:", url_path="beranda", default=True)
     PAGES["panduan"] = st.Page(halaman_panduan, title="Panduan", icon=":material/menu_book:", url_path="panduan")
@@ -1277,14 +1398,18 @@ def main() -> None:
     PAGES["dataset"] = st.Page(halaman_dataset, title="Galeri Dataset", icon=":material/photo_library:", url_path="dataset")
     PAGES["uji"] = st.Page(lambda: halaman_uji(mesin), title="Pengujian Sistem", icon=":material/fact_check:", url_path="uji")
 
-    navigasi = st.navigation(
-        {
-            "Mulai": [PAGES["beranda"], PAGES["panduan"]],
-            "Diagnosa": [PAGES["diagnosa"], PAGES["riwayat"]],
-            "Pengetahuan": [PAGES["penyakit"], PAGES["gejala"], PAGES["mesin"]],
-            "Data dan Evaluasi": [PAGES["dataset"], PAGES["uji"]],
-        }
-    )
+    menu = {
+        "Mulai": [PAGES["beranda"], PAGES["panduan"]],
+        "Diagnosa": [PAGES["diagnosa"], PAGES["riwayat"]],
+        "Pengetahuan": [PAGES["penyakit"], PAGES["gejala"], PAGES["mesin"]],
+        "Data dan Evaluasi": [PAGES["dataset"], PAGES["uji"]],
+    }
+    try:  # menu di atas seperti contoh (Streamlit >= 1.46)
+        navigasi = st.navigation(menu, position="top")
+        st.session_state["_nav_atas"] = True
+    except TypeError:  # versi lama: tetap di sidebar
+        navigasi = st.navigation(menu)
+        st.session_state["_nav_atas"] = False
     for kunci, hal in PAGES.items():
         PAGES_JUDUL[kunci] = hal.title if hasattr(hal, "title") else kunci
     sekarang = halaman_aktif(navigasi)
@@ -1296,7 +1421,8 @@ def main() -> None:
             elif sebelumnya:
                 st.session_state.setdefault("_riwayat_hal", []).append(sebelumnya)
             st.session_state["_sekarang"] = sekarang
-    sidebar_info()
+    if not st.session_state["_nav_atas"]:
+        sidebar_info()
     navigasi.run()
     footer_situs()
 
