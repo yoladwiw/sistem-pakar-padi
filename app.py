@@ -16,8 +16,6 @@ from knowledge.aturan import ATURAN, FAKTA_ANTARA
 from knowledge.gejala import GEJALA, KATEGORI, gejala_per_kategori
 from knowledge.penyakit import PENYAKIT
 
-# Tema terang bawaan Streamlit diatur langsung dari sini (tidak perlu .streamlit/config.toml),
-# supaya tabel, kotak isian, checkbox, dan slider ikut serasi dengan latar foto sawah.
 for _kunci, _nilai in {
     "theme.base": "light",
     "theme.primaryColor": "#2F7A3E",
@@ -27,7 +25,7 @@ for _kunci, _nilai in {
 }.items():
     try:
         st._config.set_option(_kunci, _nilai)
-    except Exception:  # noqa: BLE001 - versi Streamlit lain: abaikan, CSS tetap berlaku
+    except Exception:  
         pass
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -60,7 +58,7 @@ def _ikon_halaman():
         from PIL import Image
 
         return Image.open(BASE_DIR / "assets" / "favicon.png")
-    except Exception:  # noqa: BLE001 - ikon hanya hiasan
+    except Exception:  
         return None
 
 
@@ -68,7 +66,7 @@ st.set_page_config(
     page_title="Sistem Pakar Penyakit Daun Padi",
     page_icon=_ikon_halaman(),
     layout="wide",
-    initial_sidebar_state="auto",  # terbuka di laptop, tertutup otomatis di HP,
+    initial_sidebar_state="auto",  
 )
 
 CSS = """
@@ -208,9 +206,14 @@ section[data-testid="stSidebar"][aria-expanded="true"] {width: 17rem !important;
 .ringkasan .r b {font-size: 1.5rem; color: var(--hijau2);}
 
 /* ---------- Judul halaman & bagian ---------- */
-.st-key-tombol_kembali {margin-bottom: -.4rem;}
-.st-key-tombol_kembali button {padding: .3rem 1rem !important; min-height: 0;}
-.st-key-tombol_kembali button p {font-size: .85rem;}
+/* kartu "Mulai dari mana?": isi di atas, tombol menempel di bawah, tinggi kartu sama */
+[data-testid="stColumn"]:has(> div > [class*="st-key-kotak_pintas"]) > div,
+[data-testid="stColumn"]:has([class*="st-key-kotak_pintas"]) > [data-testid="stVerticalBlock"] {height: 100%;}
+[class*="st-key-kotak_pintas"] {height: 100%; justify-content: space-between; gap: .8rem;}
+.pintas-isi b {display: block; font-size: 1.05rem; margin-bottom: .25rem; color: var(--teks);}
+.pintas-isi span {display: block; font-size: .88rem; color: var(--muted); line-height: 1.5;}
+.pintas-isi {padding-bottom: .9rem;}
+[class*="st-key-kotak_pintas"] .stButton button {height: 2.8rem;}
 .ph {margin: .2rem 0 1.5rem; padding: 1.6rem 2rem 1.5rem; border-radius: 24px; border-left: 6px solid var(--hijau);}
 .ph .k {display: inline-block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 800;
     color: var(--hijau2); background: var(--lembut); border-radius: 999px; padding: .3rem .9rem;}
@@ -2035,7 +2038,7 @@ def gambar_data_uri(path: str, lebar: int = 560, tinggi: int = 380) -> str:
             buf = io.BytesIO()
             im.save(buf, "JPEG", quality=82)
         return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-    except Exception:  # noqa: BLE001 - gambar rusak tidak boleh menghentikan halaman
+    except Exception:  
         return ""
 
 
@@ -2087,20 +2090,6 @@ def lencana(id_p: str) -> str:
     return f'<span class="lb" style="background:{t["warna"]}">{t["singkat"]}</span>'
 
 
-def tombol_kembali() -> None:
-    """Tombol kembali ke halaman sebelumnya (atau Beranda bila belum ada riwayat)."""
-    riwayat = st.session_state.get("_riwayat_hal", [])
-    tujuan = riwayat[-1] if riwayat else "beranda"
-    if tujuan not in PAGES:
-        tujuan = "beranda"
-    nama = PAGES_JUDUL.get(tujuan, "Beranda")
-    if st.button(f"← Kembali ke {nama}", key="tombol_kembali", help="Kembali ke halaman sebelumnya"):
-        if riwayat:
-            riwayat.pop()
-        st.session_state["_via_kembali"] = True
-        st.switch_page(PAGES[tujuan])
-
-
 @st.cache_data(show_spinner=False)
 def foto_latar() -> str:
     """URL foto sawah: assets/hero.* bila ada (opsional), selain itu foto bawaan yang tertanam di file ini."""
@@ -2126,7 +2115,6 @@ def gaya_global() -> None:
 
 
 def judul_halaman(bagian: str, judul: str, sub: str) -> None:
-    tombol_kembali()
     st.markdown(
         f'<div class="ph"><div class="k">{bagian}</div><h1>{judul}</h1><p>{sub}</p></div>',
         unsafe_allow_html=True,
@@ -2430,15 +2418,11 @@ def halaman_beranda() -> None:
         ("Pelajari penyakit", "Ciri, penyebab, penanganan, dan pencegahan tiap penyakit.", "penyakit", "Lihat Penyakit"),
         ("Basis pengetahuan", "Gejala dan aturan yang dipakai sistem untuk menalar.", "gejala", "Lihat Pengetahuan"),
     ]
-    st.markdown(
-        '<div class="grid g3">'
-        + "".join(f'<div class="pintas"><b>{judul}</b><span>{isi}</span></div>' for judul, isi, _, _ in pintas)
-        + "</div>",
-        unsafe_allow_html=True,
-    )
-    for kol, (_, _, tujuan, tombol) in zip(st.columns(3), pintas):
-        if kol.button(tombol, key=f"pintas_{tujuan}", use_container_width=True):
-            st.switch_page(PAGES[tujuan])
+    for kol, (judul, isi, tujuan, tombol) in zip(st.columns(3), pintas):
+        with kol.container(key=f"kotak_pintas_{tujuan}"): 
+            st.markdown(f'<div class="pintas-isi"><b>{judul}</b><span>{isi}</span></div>', unsafe_allow_html=True)
+            if st.button(tombol, key=f"pintas_{tujuan}", type="primary", use_container_width=True):
+                st.switch_page(PAGES[tujuan])
 
     seksi("Pertanyaan umum")
     with st.expander("Apa itu Forward Chaining?"):
@@ -2884,7 +2868,7 @@ def halaman_diagnosa() -> None:
                 for kode in visible:
                     if st.checkbox(f"{kode} — {GEJALA[kode]['nama']}", key=f"chk_{kode}"):
                         terpilih.append(kode)
-        terpilih += [k for k in pilihan_lama if k not in tampil_kode]  # gejala tersaring tetap terpilih
+        terpilih += [k for k in pilihan_lama if k not in tampil_kode]  
         terpilih = sorted(set(terpilih))
         st.session_state["pilihan"] = terpilih
         if q and not tampil_kode:
@@ -3034,7 +3018,7 @@ def main() -> None:
         "Pengetahuan": [PAGES["penyakit"], PAGES["gejala"], PAGES["mesin"]],
         "Data dan Evaluasi": [PAGES["dataset"], PAGES["uji"]],
     }
-    navigasi = st.navigation(menu)  # menu tetap di sidebar
+    navigasi = st.navigation(menu)  
     for kunci, hal in PAGES.items():
         PAGES_JUDUL[kunci] = hal.title if hasattr(hal, "title") else kunci
     sekarang = halaman_aktif(navigasi)
@@ -3042,7 +3026,7 @@ def main() -> None:
         sebelumnya = st.session_state.get("_sekarang")
         if sebelumnya != sekarang:
             if st.session_state.pop("_via_kembali", False):
-                pass  # riwayat sudah dikurangi saat tombol kembali ditekan
+                pass  
             elif sebelumnya:
                 st.session_state.setdefault("_riwayat_hal", []).append(sebelumnya)
             st.session_state["_sekarang"] = sekarang
